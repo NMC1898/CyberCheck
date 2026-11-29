@@ -1,0 +1,320 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Domain Checker
+{% endblock %}
+
+{% block main %}
+
+    <div class="page-header">
+        <h2>Domain Checker</h2>
+        <p>Check a domain's IP address, HTTP/HTTPS status, and security headers.</p>
+    </div>
+
+    <form class="domain-form" method="POST">
+        <input
+            type="text"
+            name="domain"
+            placeholder="example.com"
+            required
+        >
+        <button type="submit">Check Domain</button>
+    </form>
+
+    {% if error %}
+        <div class="alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if domain %}
+
+    <!-- Domain Information -->
+        <section class="result-section">
+            <h3>Domain Information</h3>
+
+            <div class="info-card">
+
+                <div class="info-item">
+                    <span class="label">Domain</span>
+                    <span class="value">{{ domain }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">IP Address</span>
+                    <span class="value">{{ ip }}</span>
+                </div>
+
+            </div>
+        </section>
+
+
+    <!-- HTTP / HTTPS -->
+        <section class="result-section">
+            <h3>Connection</h3>
+
+            <div class="connection-grid">
+
+            <!-- HTTPS -->
+                <div class="result-card">
+
+                    <div class="card-header">
+                        <h4>HTTPS</h4>
+
+                        <span class="status
+                                     {% if https_status == 'Available' %}
+                                         status-success
+                                     {% elif https_status == 'Redirected' %}
+                                         status-warning
+                                     {% else %}
+                                         status-danger
+                                     {% endif %}">
+                            {{ https_status }}
+                        </span>
+                    </div>
+
+                    <div class="card-details">
+
+                        <p>
+                            <span>Status Code</span>
+                            <strong>{{ https_code }}</strong>
+                        </p>
+
+                        <p>
+                            <span>Response Time</span>
+                            <strong>{{ https_time }} ms</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            <!-- HTTP -->
+                <div class="result-card">
+
+                    <div class="card-header">
+                        <h4>HTTP</h4>
+
+                        <span class="status
+                                     {% if http_status == 'Available' %}
+                                         status-success
+                                     {% elif http_status == 'Redirected' %}
+                                         status-warning
+                                     {% else %}
+                                         status-danger
+                                     {% endif %}">
+                            {{ http_status }}
+                        </span>
+                    </div>
+
+                    <div class="card-details">
+
+                        <p>
+                            <span>Status Code</span>
+                            <strong>{{ http_code }}</strong>
+                        </p>
+
+                        <p>
+                            <span>Response Time</span>
+                            <strong>{{ http_time }} ms</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+    <!-- Security Headers -->
+        <section class="result-section">
+            <h3>Security Headers</h3>
+
+            <div class="security-card">
+
+            <!-- HSTS -->
+                <div class="security-row">
+                    <span>Strict-Transport-Security</span>
+
+                    {% if hsts == "Present" %}
+                        <span class="status status-success">
+                            ✓ Present
+                        </span>
+                    {% else %}
+                        <span class="status status-danger">
+                            ✗ Missing
+                        </span>
+                    {% endif %}
+                </div>
+
+
+            <!-- CSP -->
+                <div class="security-row">
+                    <span>Content-Security-Policy</span>
+
+                    {% if csp == "Present" %}
+                        <span class="status status-success">
+                            ✓ Present
+                        </span>
+                    {% else %}
+                        <span class="status status-danger">
+                            ✗ Missing
+                        </span>
+                    {% endif %}
+                </div>
+
+
+            <!-- X-Content-Type-Options -->
+                <div class="security-row">
+                    <span>X-Content-Type-Options</span>
+
+                    {% if xcto == "Present" %}
+                        <span class="status status-success">
+                            ✓ Present
+                        </span>
+                    {% else %}
+                        <span class="status status-danger">
+                            ✗ Missing
+                        </span>
+                    {% endif %}
+                </div>
+
+
+            <!-- X-Frame-Options -->
+                <div class="security-row">
+                    <span>X-Frame-Options</span>
+
+                    {% if xfo == "Present" %}
+                        <span class="status status-success">
+                            ✓ Present
+                        </span>
+                    {% else %}
+                        <span class="status status-danger">
+                            ✗ Missing
+                        </span>
+                    {% endif %}
+                </div>
+
+
+            <!-- Referrer-Policy -->
+                <div class="security-row">
+                    <span>Referrer-Policy</span>
+
+                    {% if rp == "Present" %}
+                        <span class="status status-success">
+                            ✓ Present
+                        </span>
+                    {% else %}
+                        <span class="status status-danger">
+                            ✗ Missing
+                        </span>
+                    {% endif %}
+                </div>
+
+
+            <!-- Permissions-Policy -->
+                <div class="security-row">
+                    <span>Permissions-Policy</span>
+
+                    {% if pp == "Present" %}
+                        <span class="status status-success">
+                            ✓ Present
+                        </span>
+                    {% else %}
+                        <span class="status status-danger">
+                            ✗ Missing
+                        </span>
+                    {% endif %}
+                </div>
+
+            </div>
+        </section>
+
+
+    <!-- Security Score -->
+        <section class="result-section">
+
+            <div class="score-card
+                        {% if score <= 2 %}
+                            score-danger
+                        {% elif score <= 4 %}
+                            score-warning
+                        {% else %}
+                            score-success
+                        {% endif %}">
+
+                <div class="score-header">
+
+                    <span class="score-label">
+                        Security Score
+                    </span>
+
+                    <span class="score">
+                        {{ score }}<small>/6</small>
+                    </span>
+
+                </div>
+
+
+            <!-- Score Bar -->
+                <div class="score-bar">
+
+                    <div
+                        class="score-fill"
+                        style="width: {{ (score / 6) * 100 }}%;"
+                    ></div>
+
+                </div>
+
+
+            <!-- Score Status -->
+                <div class="score-status">
+
+                    {% if score <= 2 %}
+
+                        <span class="status status-danger">
+                            ✗ Poor
+                        </span>
+
+                        <p>
+                            Few recommended security headers are present.
+                        </p>
+
+                    {% elif score <= 4 %}
+
+                        <span class="status status-warning">
+                            ⚠ Moderate
+                        </span>
+
+                        <p>
+                            Some recommended security headers are present.
+                        </p>
+
+                    {% else %}
+
+                        <span class="status status-success">
+                            ✓ Good
+                        </span>
+
+                        <p>
+                            Most recommended security headers are present.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <span class="score-count">
+                    {{ score }} of 6 security headers present
+                </span>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+{% endblock %}

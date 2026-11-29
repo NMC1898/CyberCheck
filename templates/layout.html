@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>{% block title %}CyberCheck{% endblock %}</title>
+
+        <link rel="stylesheet" href="/static/styles.css">
+
+    </head>
+
+    <body>
+
+        <header class="site-header">
+
+            <nav class="navbar">
+
+                <!-- Brand -->
+
+                <a class="brand" href="/">
+                    CyberCheck
+                </a>
+
+
+                <!-- Navigation -->
+
+                <div class="nav-links">
+
+
+                    {% if session.get("user_id") %}
+
+                        <a href="{{ url_for('dashboard') }}">
+                            Dashboard
+                        </a>
+
+
+                        <!-- Tools -->
+
+                        <div class="nav-dropdown">
+
+                            <button class="nav-dropdown-button">
+                                Tools
+                            </button>
+
+                            <div class="nav-dropdown-menu">
+
+                                <a href="{{ url_for('domain') }}">
+                                    Domain Checker
+                                </a>
+
+                                <a href="{{ url_for('password') }}">
+                                    Password Checker
+                                </a>
+
+                                <a href="{{ url_for('hash_generator') }}">
+                                    Hash Generator
+                                </a>
+
+                                <a href="{{ url_for('url_check') }}">
+                                    URL Security Check
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Logout -->
+
+                        <a class="nav-logout" href="{{ url_for('logout') }}">
+                            Logout
+                        </a>
+
+
+                    {% else %}
+
+                        <!-- Logged out -->
+
+                        <a class="nav-login" href="{{ url_for('login') }}">
+                            Log In
+                        </a>
+
+                        <a class="nav-register" href="{{ url_for('register') }}">
+                            Register
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </nav>
+
+        </header>
+
+
+        <main class="main-content">
+
+            {% block main %}{% endblock %}
+
+        </main>
+
+
+        <footer class="site-footer">
+
+            <p>CyberCheck</p>
+
+            <p>Network &amp; Security Analysis Tool</p>
+
+            <p>Made for CS50 2026</p>
+
+        </footer>
+
+    </body>
+
+</html>

@@ -1,0 +1,157 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Hash Generator
+{% endblock %}
+
+{% block main %}
+
+    <div class="page-header">
+        <h2>Hash Generator</h2>
+        <p>Generate cryptographic hashes from text using different algorithms.</p>
+    </div>
+
+
+    <form class="domain-form" action="/hash" method="post">
+
+        <input
+            autocomplete="off"
+            name="hash"
+            type="text"
+            placeholder="Enter text to hash..."
+            required
+        >
+
+        <button type="submit">Generate Hashes</button>
+
+    </form>
+
+
+    {% if sha256 is defined %}
+
+
+        <section class="result-section">
+
+            <h3>Hash Results</h3>
+
+            <div class="hash-card">
+
+
+        <!-- SHA-256 -->
+
+                <div class="hash-row">
+
+                    <div class="hash-info">
+
+                        <h4>SHA-256</h4>
+
+                        <p>Modern cryptographic hash</p>
+
+                    </div>
+
+                    <span class="hash-status status-success">
+                        ✓ Modern
+                    </span>
+
+                    <div class="hash-value">
+                        {{ sha256 }}
+                    </div>
+
+                </div>
+
+
+        <!-- SHA-512 -->
+
+                <div class="hash-row">
+
+                    <div class="hash-info">
+
+                        <h4>SHA-512</h4>
+
+                        <p>Modern cryptographic hash</p>
+
+                    </div>
+
+                    <span class="hash-status status-success">
+                        ✓ Modern
+                    </span>
+
+                    <div class="hash-value">
+                        {{ sha512 }}
+                    </div>
+
+                </div>
+
+
+        <!-- SHA-1 -->
+
+                <div class="hash-row">
+
+                    <div class="hash-info">
+
+                        <h4>SHA-1</h4>
+
+                        <p>Legacy algorithm</p>
+
+                    </div>
+
+                    <span class="hash-status status-warning">
+                        — Legacy
+                    </span>
+
+                    <div class="hash-value">
+                        {{ sha1 }}
+                    </div>
+
+                </div>
+
+
+        <!-- MD5 -->
+
+                <div class="hash-row">
+
+                    <div class="hash-info">
+
+                        <h4>MD5</h4>
+
+                        <p>Insecure legacy algorithm</p>
+
+                    </div>
+
+                    <span class="hash-status status-danger">
+                        ✗ Insecure
+                    </span>
+
+                    <div class="hash-value">
+                        {{ md5 }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <section class="hash-explanation">
+
+        <h3>About Hashing</h3>
+
+        <p>
+            Hashing converts data into a fixed-length string of characters.
+            A cryptographic hash is designed to be one-way, meaning the original
+            data should not be easily recovered from the hash.
+        </p>
+
+        <p>
+            SHA-256 and SHA-512 are modern hashing algorithms commonly used
+            in security applications. MD5 and SHA-1 are included here for
+            educational comparison but are considered unsuitable for modern
+            security-sensitive applications.
+        </p>
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,257 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+
+    <div class="page-header">
+
+        <h2>Welcome, {{ username }}!</h2>
+
+        <p>Here's an overview of your CyberCheck activity.</p>
+
+    </div>
+
+
+<!-- Usage Overview -->
+
+    <section class="dashboard-section">
+
+        <h3>Usage Overview</h3>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <span class="card-label">Total Uses</span>
+                <span class="card-value">{{ total_uses }}</span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">URL Checks</span>
+                <span class="card-value">
+                    {{ usage_counts.get("URL Check", 0) }}
+                </span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Domain Checks</span>
+                <span class="card-value">
+                    {{ usage_counts.get("Domain Checker", 0) }}
+                </span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Hash Generator</span>
+                <span class="card-value">
+                    {{ usage_counts.get("Hash Generator", 0) }}
+                </span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Password Generator</span>
+                <span class="card-value">
+                    {{ usage_counts.get("Password Generator", 0) }}
+                </span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Password Strength</span>
+                <span class="card-value">
+                    {{ usage_counts.get("Password Strength Checker", 0) }}
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- Tool Usage Chart -->
+
+    <section class="dashboard-section">
+
+        <h3>Tool Usage</h3>
+
+        <p class="tool-description">
+            See which CyberCheck tools you use most.
+        </p>
+
+        <div class="chart-container">
+
+            <canvas
+                id="usageChart"
+                data-url="{{ usage_counts.get('URL Check', 0) }}"
+                data-domain="{{ usage_counts.get('Domain Checker', 0) }}"
+                data-hash="{{ usage_counts.get('Hash Generator', 0) }}"
+                data-generator="{{ usage_counts.get('Password Generator', 0) }}"
+                data-strength="{{ usage_counts.get('Password Strength Checker', 0) }}"
+            ></canvas>
+
+        </div>
+
+    </section>
+
+<!-- ================================
+     LAST USED
+     ================================ -->
+
+    <section class="dashboard-section">
+
+        <h3>Recent Activity</h3>
+
+        <p class="tool-description">
+            Your most recent CyberCheck activity.
+        </p>
+
+        <div class="activity-panel">
+
+            <div class="activity-row">
+
+                <div class="activity-tool">
+                    <span class="activity-icon">↗</span>
+
+                    <div>
+                        <span class="activity-name">
+                            URL Checker
+                        </span>
+
+                        <span class="activity-description">
+                            URL security analysis
+                        </span>
+                    </div>
+                </div>
+
+                <span class="activity-time">
+                    {% if url_last_used %}
+                        {{ url_last_used }}
+                    {% else %}
+                        Never used
+                    {% endif %}
+                </span>
+
+            </div>
+
+
+            <div class="activity-row">
+
+                <div class="activity-tool">
+                    <span class="activity-icon">◉</span>
+
+                    <div>
+                        <span class="activity-name">
+                            Domain Checker
+                        </span>
+
+                        <span class="activity-description">
+                            Domain and security header analysis
+                        </span>
+                    </div>
+                </div>
+
+                <span class="activity-time">
+                    {% if domain_last_used %}
+                        {{ domain_last_used }}
+                    {% else %}
+                        Never used
+                    {% endif %}
+                </span>
+
+            </div>
+
+
+            <div class="activity-row">
+
+                <div class="activity-tool">
+                    <span class="activity-icon">#</span>
+
+                    <div>
+                        <span class="activity-name">
+                            Hash Generator
+                        </span>
+
+                        <span class="activity-description">
+                            Cryptographic hash generation
+                        </span>
+                    </div>
+                </div>
+
+                <span class="activity-time">
+                    {% if hash_last_used %}
+                        {{ hash_last_used }}
+                    {% else %}
+                        Never used
+                    {% endif %}
+                </span>
+
+            </div>
+
+
+            <div class="activity-row">
+
+                <div class="activity-tool">
+                    <span class="activity-icon">◆</span>
+
+                    <div>
+                        <span class="activity-name">
+                            Password Generator
+                        </span>
+
+                        <span class="activity-description">
+                            Secure password generation
+                        </span>
+                    </div>
+                </div>
+
+                <span class="activity-time">
+                    {% if generator_last_used %}
+                        {{ generator_last_used }}
+                    {% else %}
+                        Never used
+                    {% endif %}
+                </span>
+
+            </div>
+
+
+            <div class="activity-row">
+
+                <div class="activity-tool">
+                    <span class="activity-icon">✓</span>
+
+                    <div>
+                        <span class="activity-name">
+                            Password Strength
+                        </span>
+
+                        <span class="activity-description">
+                            Password security analysis
+                        </span>
+                    </div>
+                </div>
+
+                <span class="activity-time">
+                    {% if strength_last_used %}
+                        {{ strength_last_used }}
+                    {% else %}
+                        Never used
+                    {% endif %}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- ================================
+     DASHBOARD JAVASCRIPT
+     ================================ -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='scripts/chart.js') }}"></script>
+
+{% endblock %}

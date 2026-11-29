@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+
+    <div class="page-header">
+        <h2>Create an Account</h2>
+        <p>Register for CyberCheck</p>
+    </div>
+
+    <div class="registration-card">
+
+        {% if error %}
+            <div class="registration-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="/register" method="post" class="registration-form">
+
+            <div class="registration-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="registration-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <button type="submit" class="registration-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="registration-footer">
+            <p>
+                Already have an account?
+                <a href="/login">Log in</a>
+            </p>
+        </div>
+
+    </div>
+
+{% endblock %}
